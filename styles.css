@@ -1,0 +1,9 @@
+body {
+  margin: 0;
+  background: #f8fafc;
+  font-family: Arial, sans-serif;
+}
+a { text-decoration: none; }
+.navbar-brand { font-weight: 600; }
+.container-top { padding: 20px; }
+.card-img-thumb { width: 90px; border-radius: 6px; }

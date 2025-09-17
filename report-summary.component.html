@@ -1,0 +1,59 @@
+<div class="row g-3">
+  <div class="col-12 d-flex justify-content-between align-items-center mb-2">
+    <h4>Report Summary</h4>
+    <div>
+      <button class="btn btn-outline-secondary me-2" (click)="export('PDF')">PDF</button>
+      <button class="btn btn-outline-secondary me-2" (click)="export('Excel')">Excel</button>
+      <button class="btn btn-outline-secondary" (click)="export('JSON')">JSON</button>
+    </div>
+  </div>
+
+  <div class="col-md-3">
+    <div class="card p-3 text-center">
+      <p class="mb-1">Total Steps</p>
+      <h3>{{ total }}</h3>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card p-3 text-center">
+      <p class="mb-1">Passed</p>
+      <h3 class="text-success">{{ passed }}</h3>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card p-3 text-center">
+      <p class="mb-1">Failed</p>
+      <h3 class="text-danger">{{ failed }}</h3>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card p-3 text-center">
+      <p class="mb-1">Browser</p>
+      <h3>{{ browser }}</h3>
+    </div>
+  </div>
+
+  <div class="col-12 mt-3">
+    <div class="table-responsive">
+      <table class="table table-bordered table-sm">
+        <thead class="table-light">
+          <tr><th>#</th><th>Action</th><th>Selector</th><th>Value</th><th>Status</th><th>Screenshot</th></tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let s of steps; let i = index">
+            <td>{{ i+1 }}</td>
+            <td>{{ s.Action }}</td>
+            <td>{{ s.Selector }}</td>
+            <td>{{ s.Value }}</td>
+            <td>
+              <span class="badge" [ngClass]="{'bg-success': s.status==='SUCCESS','bg-danger': s.status==='FAIL','bg-secondary': s.status==='PENDING'}">
+                {{ s.status }}
+              </span>
+            </td>
+            <td><img [src]="s.screenshot || 'assets/screenshot-placeholder.png'" class="card-img-thumb"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
