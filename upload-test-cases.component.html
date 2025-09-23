@@ -1,11 +1,15 @@
 <div class="card p-3">
   <h4>Upload Test Cases</h4>
-  <p>Upload an Excel (.xlsx/.xls) or CSV file containing test steps with columns: <code>Action</code>, <code>Selector</code>, <code>Value</code>, <code>Format</code>.</p>
+  <p>
+    Upload an Excel (.xlsx/.xls), CSV, or JSON file containing test steps. 
+    All columns from the file will be shown below in the preview.
+  </p>
 
   <div class="border rounded p-4 text-center"
        (drop)="onDrop($event)"
        (dragover)="onDragOver($event)">
-    <input type="file" id="file" (change)="onFileSelected($event)" accept=".xlsx,.xls,.csv" hidden>
+    <input type="file" id="file" (change)="onFileSelected($event)" 
+           accept=".xlsx,.xls,.csv,.json" hidden>
     <label for="file" class="btn btn-outline-primary">Choose File</label>
     <div class="mt-3">
       <small *ngIf="!uploadedFile">Or drag & drop the file here</small>
@@ -17,28 +21,41 @@
   </div>
 
   <div *ngIf="previewRows.length" class="mt-4">
-    <h5>Preview (first 10 rows)</h5>
-    <div class="table-responsive">
+    <h5>Preview</h5>
+    <div class="table-responsive excel-preview">
       <table class="table table-sm table-bordered">
         <thead class="table-light">
           <tr>
-            <th>#</th><th>Action</th><th>Selector</th><th>Value</th><th>Format</th>
+            <th>#</th>
+            <th *ngFor="let header of previewHeaders">{{ header }}</th>
           </tr>
         </thead>
         <tbody>
-          <tr *ngFor="let row of previewRows | slice:0:10; let i = index">
-            <td>{{ i+1 }}</td>
-            <td>{{ row.Action || row.action || row.ACTION }}</td>
-            <td>{{ row.Selector || row.selector || row.SELECTOR }}</td>
-            <td>{{ row.Value || row.value || row.VALUE }}</td>
-            <td>{{ row.Format || row.format || row.FORMAT }}</td>
+          <tr *ngFor="let row of previewRows; let i = index">
+          
+            <td (click)="addNewRow(i)" style="cursor: pointer; color: blue;">{{ i + 1 }}</td>
+
+            <td *ngFor="let header of previewHeaders">
+              
+              <ng-container *ngIf="header.toLowerCase() === 'action'; else normalInput">
+                <select class="table-input" [(ngModel)]="row[header]" (ngModelChange)="onCellEdit()">
+                  <option *ngFor="let action of actions" [value]="action">{{ action }}</option>
+                </select>
+              </ng-container>
+
+              <ng-template #normalInput>
+                <input class="table-input"
+                       [(ngModel)]="row[header]"
+                       (ngModelChange)="onCellEdit()" />
+              </ng-template>
+            </td>
           </tr>
         </tbody>
       </table>
     </div>
 
     <div class="mt-3 text-end">
-      <button class="btn btn-primary" (click)="proceedToExecution()">Run Mock Execution →</button>
+      <button class="btn btn-primary" (click)="proceedToExecution()"> Execution →</button>
     </div>
   </div>
 </div>

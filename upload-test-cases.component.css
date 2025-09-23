@@ -5,18 +5,16 @@ body {
   color: #0f172a;
 }
 
-/* card container */
 .card.p-3 {
   max-width: 980px;
   margin: 48px auto;
   padding: 28px;
   border-radius: 12px;
-  background: #fff;
+  background: #e0f0f5;
   box-shadow: 0 10px 30px rgba(15,23,42,0.06);
   overflow: visible;
 }
 
-/* header */
 .card.p-3 h4 {
   font-size: 28px;
   margin: 0 0 8px;
@@ -30,7 +28,7 @@ body {
   line-height: 1.4;
 }
 .card.p-3 code {
-  background: #f1f5f9;
+  background: #c0d8f0;
   padding: 4px 8px;
   border-radius: 6px;
   font-size: 13px;
@@ -38,9 +36,8 @@ body {
   margin: 0 4px;
 }
 
-/* upload / drop zone */
 .card.p-3 .border.rounded.p-4.text-center {
-  border: 2px dashed #e6e9ee;
+  border: 2px dashed #8ea1c2;
   border-radius: 12px;
   padding: 42px 36px;
   background: linear-gradient(180deg, rgba(255,255,255,0.6), rgba(250,251,253,0.8));
@@ -48,19 +45,17 @@ body {
   cursor: pointer;
 }
 .card.p-3 .border.rounded.p-4.text-center:hover {
-  border-color: #c7d2fe;
+  border-color: #4466f0;
   box-shadow: 0 10px 30px rgba(16,24,40,0.04);
   transform: translateY(-2px);
 }
 
-/* hidden native file input */
 .card.p-3 input[type="file"] { display: none; }
 
-/* primary file button (override bootstrap outline look) */
 .card.p-3 label.btn.btn-outline-primary {
   display: inline-block;
   background: linear-gradient(180deg,#2563eb,#1e40af);
-  color: #fff !important;
+  color: #bcd6eb !important;
   border: none !important;
   padding: 10px 18px;
   border-radius: 8px;
@@ -72,7 +67,6 @@ body {
   box-shadow: 0 12px 30px rgba(18,42,83,0.12);
 }
 
-/* drag hint and filename */
 .card.p-3 .mt-3 small {
   display: inline-block;
   color: #6b7280;
@@ -85,42 +79,53 @@ body {
   margin-top: 6px;
 }
 
-/* error text */
 .card.p-3 .text-danger {
   color: #dc2626;
   font-size: 13px;
   margin-top: 8px;
 }
 
-/* preview table */
-.card.p-3 .table-responsive {
+.card.p-3 .excel-preview {
   margin-top: 12px;
   border-radius: 8px;
-  overflow: hidden;
   box-shadow: 0 6px 18px rgba(15,23,42,0.03);
+  max-height: 500px;        
+  overflow-x: auto;          
+  overflow-y: auto;
 }
+
+
 .card.p-3 table {
   margin-bottom: 0;
   border-collapse: separate;
-  width: 100%;
+  min-width: 1200px;         
   font-size: 13px;
+  table-layout: auto; 
 }
+
 .card.p-3 thead th {
-  background: #f8fafc;
+  background: #b7c6d4;
   color: #374151;
   font-weight: 600;
   padding: 10px 12px;
   font-size: 13px;
-  border-bottom: 1px solid #eef2f7;
-}
-.card.p-3 tbody td {
-  padding: 10px 12px;
-  vertical-align: middle;
-  color: #111827;
-  border-top: 1px solid #f1f5f9;
+  border-bottom: 1px solid #adc1da;
+  position: sticky;         
+  top: 0;
+  z-index: 5;
+  white-space: nowrap;
 }
 
-/* run button aligned right */
+.card.p-3 tbody td {
+  padding: 10px 12px;
+  vertical-align: top;       
+  color: #111827;
+  border-top: 1px solid #f1f5f9;
+  white-space: normal;       
+  word-break: break-word;    
+  max-width: 500px;          
+}
+
 .card.p-3 .mt-3.text-end .btn.btn-primary {
   background: linear-gradient(180deg,#2563eb,#1e40af);
   border: none;
@@ -128,21 +133,26 @@ body {
   border-radius: 8px;
   font-weight: 700;
   box-shadow: 0 8px 22px rgba(37,99,235,0.12);
-  color: #fff;
+  color: #b4d9e2;
 }
 
-/* small muted helper */
 .card.p-3 .small-muted {
   color: #9ca3af;
   font-size: 12px;
 }
 
-/* responsive tweaks
-@media (max-width: 720px) {
-  .card.p-3 { margin: 20px; padding: 18px; }
-  .card.p-3 h4 { font-size: 20px; }
-  .card.p-3 .border.rounded.p-4.text-center { padding: 24px; }
-  .card.p-3 label.btn.btn-outline-primary { width: 100%; padding: 12px 14px; }
-  .card.p-3 .mt-3.text-end { text-align: center !important; }
-  .card.p-3 .mt-3.text-end .btn.btn-primary { width: 100%; }
-} */
+.card.p-3 .table-input {
+  width: 100%;
+  border: none;
+  background: transparent;
+  font-size: 13px;
+  padding: 4px 6px;
+  white-space: normal;    
+}
+
+.card.p-3 .table-input:focus {
+  outline: none;
+  border: 1px solid #2563eb;
+  background: #becddd;
+  border-radius: 4px;
+}
